@@ -1,0 +1,343 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  --ergo-primary: #ff5722;
+  --ergo-secondary: #1e1e1e;
+  --ergo-dark: #1e1e1e;
+  --ergo-light: #2d2d2d;
+  --ergo-accent: #0078d4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background-color: var(--ergo-dark);
+}
+
+/* Blockly workspace customization */
+.blockly-editor {
+  background-color: var(--ergo-secondary);
+}
+
+/* Blockly toolbox styling */
+.blocklyToolboxDiv {
+  background-color: #252526 !important;
+  border-right: 1px solid #333 !important;
+}
+
+.blocklyTreeRow:not(.blocklyTreeSelected):hover {
+  background-color: #2d2d2d !important;
+}
+
+.blocklyTreeSelected {
+  background-color: #37373d !important;
+  border-left: 3px solid var(--ergo-primary) !important;
+}
+
+.blocklyTreeLabel {
+  color: #cccccc !important;
+  font-family: "Segoe UI", sans-serif !important;
+  font-size: 13px !important;
+}
+
+.blocklyFlyoutBackground {
+  fill: #252526 !important;
+  fill-opacity: 1 !important;
+}
+
+/* Blockly scrollbars */
+.blocklyScrollbarHandle {
+  fill: #424242 !important;
+}
+
+.blocklyScrollbarBackground:hover + .blocklyScrollbarHandle,
+.blocklyScrollbarHandle:hover {
+  fill: #4f4f4f !important;
+}
+
+/* Blockly trashcan */
+.blocklyTrash {
+  opacity: 0.7;
+}
+
+.blocklyTrash:hover {
+  opacity: 1;
+}
+
+/* Code preview syntax highlighting */
+.code-preview code {
+  font-family: "Fira Code", "Monaco", "Menlo", "Ubuntu Mono", monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f4f4f;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Button focus states */
+button:focus {
+  outline: 2px solid var(--ergo-accent);
+  outline-offset: 2px;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  backdrop-filter: blur(4px);
+}
+
+/* Layout adjustments */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout-main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.layout-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .layout-main {
+    flex-direction: column;
+  }
+
+  .layout-sidebar {
+    width: 100% !important;
+    max-height: 300px;
+  }
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid var(--ergo-light);
+  border-top-color: var(--ergo-primary);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Blockly main workspace background */
+.blocklySvg {
+  background-color: var(--ergo-secondary) !important;
+}
+
+/* Grid pattern for workspace */
+.blocklyMainBackground {
+  fill: var(--ergo-secondary) !important;
+}
+
+/* Web3-inspired Blockly Editor enhancements */
+.blockly-editor {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+  position: relative;
+}
+
+/* Modern Web3-inspired Blockly block styles */
+
+/* Remove generic override - let each block keep its own color */
+.blocklyDraggable .blocklyPath {
+  stroke-width: 2px !important;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4)) !important;
+  rx: 8px !important; /* Rounded corners */
+}
+
+.blocklyDraggable .blocklyPathLight {
+  stroke: rgba(255, 255, 255, 0.3) !important;
+  stroke-width: 1.5px !important;
+}
+
+.blocklyDraggable .blocklyPathDark {
+  stroke: rgba(0, 0, 0, 0.4) !important;
+  stroke-width: 1.5px !important;
+}
+
+.blocklyDraggable .blocklyText {
+  fill: #ffffff !important;
+  font-family: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Add glow effect on hover */
+.blocklyDraggable:hover .blocklyPath {
+  filter: drop-shadow(0 4px 16px rgba(255, 87, 34, 0.5)) brightness(1.1) !important;
+}
+
+/* Input fields styling */
+.blocklyDraggable .blocklyEditableText > rect,
+.blocklyDraggable .blocklyEditableText > .blocklyFieldRect {
+  fill: rgba(0, 0, 0, 0.2) !important;
+  stroke: rgba(255, 255, 255, 0.2) !important;
+  rx: 4px !important;
+}
+
+/* Dropdown fields */
+.blocklyDraggable .blocklyDropdownText {
+  fill: #ffffff !important;
+}
+
+/* Field input text */
+.blocklyDraggable .blocklyEditableText > text {
+  fill: #ffffff !important;
+}
+
+/* Number fields */
+.blocklyDraggable .blocklyFieldNumber text {
+  fill: #ffffff !important;
+}
+
+/* Workspace background enhancement */
+.blocklyMainWorkspace {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+}
+
+/* Category icons with glow */
+.blocklyTreeIcon {
+  filter: drop-shadow(0 0 4px rgba(0, 224, 255, 0.3));
+}
+
+/* Toolbox divider */
+.blocklyToolboxDiv::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, 
+    transparent 0%, 
+    rgba(0, 224, 255, 0.3) 25%, 
+    rgba(0, 224, 255, 0.3) 75%, 
+    transparent 100%
+  );
+}
+
+/* Block connection highlights with pulsing glow */
+@keyframes connection-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px #00e0ff);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px #00e0ff);
+  }
+}
+
+.blocklyConnection.blocklyConnectionHighlight {
+  animation: connection-pulse 1.5s ease-in-out infinite;
+}
+
+/* Flyout block shadows */
+.blocklyFlyout .blocklyDraggable .blocklyPath {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3)) !important;
+}
+
+.blocklyFlyout .blocklyDraggable:hover .blocklyPath {
+  filter: drop-shadow(0 4px 12px rgba(0, 224, 255, 0.4)) brightness(1.15) !important;
+  transform: translateX(2px);
+  transition: all 0.2s ease;
+}
+
+/* Category label enhancement */
+.blocklyTreeLabel {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+  font-weight: 500 !important;
+}
+
+/* Scrollbar in workspace */
+.blocklyMainWorkspace .blocklyScrollbarHandle {
+  fill: #00e0ff !important;
+  rx: 6px !important;
+  opacity: 0.6;
+}
+
+.blocklyMainWorkspace .blocklyScrollbarHandle:hover {
+  opacity: 1;
+  fill: #00d4ff !important;
+}
+
+.blocklyMainWorkspace .blocklyScrollbarBackground {
+  fill: rgba(0, 0, 0, 0.2) !important;
+  rx: 6px !important;
+}
+
+/* Block field backgrounds */
+.blocklyFieldRect {
+  fill: rgba(0, 0, 0, 0.15) !important;
+  stroke: rgba(255, 255, 255, 0.1) !important;
+  stroke-width: 1px !important;
+  rx: 3px !important;
+}
+
+/* Dropdown arrow */
+.blocklyArrowTop {
+  fill: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Selected block glow */
+.blocklySelected > .blocklyPath {
+  filter: drop-shadow(0 0 12px rgba(0, 224, 255, 0.8)) !important;
+  stroke: #00e0ff !important;
+  stroke-width: 3px !important;
+}
